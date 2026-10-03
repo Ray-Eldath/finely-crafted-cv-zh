@@ -1,0 +1,9 @@
+/.vscode
+/tmp
+/fonts
+/icons
+
+local.mk
+*.pdf
+main.typ
+.DS_Store
