@@ -5,5 +5,7 @@
 
 local.mk
 *.pdf
+*.md
+!README.md
 main.typ
 .DS_Store

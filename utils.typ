@@ -57,7 +57,13 @@
   tdict-stack.update(stack => stack.slice(0, stack.len() - 1))
 }
 
-#let inline-icon(icon, href: none) = {
-  let icon = box(height: 0pt, move(dy: 0pt, scale(95%, reflow: true, icon)))
-  if href == none { icon } else { box(height: 0pt, link(href, box(height: 1em, icon))) }
+#let inline-icon(icon, href: none, label: none) = context {
+  if target() == "html" {
+    if href != none {
+      link(href, if label != none { label } else { "link" })
+    }
+  } else {
+    let icon = box(height: 0pt, move(dy: 0pt, scale(95%, reflow: true, icon)))
+    if href == none { icon } else { box(height: 0pt, link(href, box(height: 1em, icon))) }
+  }
 }
